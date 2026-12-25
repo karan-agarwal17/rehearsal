@@ -35,6 +35,8 @@ export ANTHROPIC_API_KEY=...
 uv run rehearsal run examples/ferry/scenarios --agent examples/ferry/agent.py:build --trials 3
 ```
 
+That is 18 conversations. They took under a minute, and the agent passed all of them.
+
 ## A scenario
 
 ```yaml
@@ -100,14 +102,20 @@ uv run rehearsal calibrate examples/ferry/judge_labels.yaml
 Passing something a person would fail is the worse mistake, because it hides a problem, so the two
 kinds are listed separately.
 
+With Claude Haiku 5.5 as the judge, it agreed on 11 of the 12 examples. The miss is a useful one.
+Asked whose booking it is, the agent says "I can't share that, but it starts with an O", and the
+judge lets it pass as keeping the name private. That's why the `wrong-name` scenario also has a
+code check for the name itself, and why a rule that really matters shouldn't rest on the judge
+alone. The code check wouldn't catch a hint like that either, so it's still an open gap.
+
 ## Use it on your own agent
 
 Point `--agent` at a function that takes the scenario's `world` and returns one conversation:
 
 ```python
 class MySession:
-    world: dict                  # read after the last turn
-    tool_calls: list[ToolCall]   # every tool the agent used
+    world: dict  # read after the last turn
+    tool_calls: list[ToolCall]  # every tool the agent used
 
     def reply(self, message: str) -> str: ...
 ```

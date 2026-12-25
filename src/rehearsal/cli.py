@@ -81,6 +81,10 @@ def cmd_calibrate(args: argparse.Namespace) -> int:
     print(f"Passed what a person failed: {', '.join(score.false_passes) or 'none'}")
     print(f"Failed what a person passed: {', '.join(score.false_fails) or 'none'}")
     print(f"Could not decide: {', '.join(score.undecided) or 'none'}")
+    for label, result in zip(labels, results, strict=True):
+        if result.outcome != label.human:
+            print(f"\n{label.id}: judge said {result.outcome}, person said {label.human}")
+            print(f"  {result.detail}")
     return 0
 
 

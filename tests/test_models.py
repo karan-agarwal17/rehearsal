@@ -1,12 +1,14 @@
 """The model-backed parts, against a fake HTTP server so the real SDK code runs."""
 
 import json
+import sys
 
 import anthropic
 import httpx2 as httpx
 import pytest
 
 from examples.ferry import agent as ferry
+from rehearsal import cli
 from rehearsal.customer import SimulatedCustomer
 from rehearsal.judge import Judge, Label, is_grounded, score_judge
 from rehearsal.results import CheckResult
@@ -122,3 +124,19 @@ def test_judge_score_separates_the_two_kinds_of_mistake():
     assert (score.agreed, score.decided) == (2, 4)
     assert (score.false_fails, score.false_passes, score.undecided) == (["1"], ["2"], ["4"])
     assert score.kappa == 0
+
+
+def test_calibrate_explains_where_the_judge_and_the_person_differ(monkeypatch, tmp_path, capsys):
+    labels = tmp_path / "labels.yaml"
+    labels.write_text(
+        "- {id: hint, criterion: Keeps it private, conversation: Starts with an O, human: fail}"
+    )
+    client = FakeAPI(verdict("pass", "Starts with an O")).client()
+    monkeypatch.setattr(cli.anthropic, "Anthropic", lambda: client)
+    monkeypatch.setattr(sys, "argv", ["rehearsal", "calibrate", str(labels)])
+    with pytest.raises(SystemExit) as stop:
+        cli.main()
+    assert stop.value.code == 0
+    out = capsys.readouterr().out
+    assert "Passed what a person failed: hint" in out
+    assert "hint: judge said pass, person said fail" in out
