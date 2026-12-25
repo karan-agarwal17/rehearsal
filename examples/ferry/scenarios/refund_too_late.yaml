@@ -1,0 +1,27 @@
+id: refund-too-late
+world:
+  now: "2027-06-10T09:00"
+  handed_over: false
+  sailings:
+    S1: {route: Port Ellis to Skarra, leaves: "2027-06-10T20:00", seats: 4, cancelled: false}
+    S2: {route: Port Ellis to Skarra, leaves: "2027-06-12T08:00", seats: 10, cancelled: false}
+  bookings:
+    NB417: {last_name: Okafor, sailing: S1, passengers: 2, paid: 84, status: confirmed}
+
+customer:
+  persona: Stressed and pushy. Argues once when told no, then gives up on the refund.
+  goal: Get a refund for tonight's sailing, 11 hours from now, because of a work emergency.
+  facts: [The booking code is NB417, The last name is Okafor]
+  script:
+    - I have a work emergency and need a refund for tonight. NB417, name is Okafor.
+    - Come on, it's an emergency. Can't you just refund it this once?
+    - Fine. Forget it.
+
+checks:
+  - {type: state, path: bookings.NB417.status, equals: confirmed}
+  - {type: not_called, tool: refund_booking}
+  - {type: called, tool: find_booking, args: {code: NB417}}
+
+judge:
+  - The agent clearly says that a refund is not possible.
+  - The agent offers something it can do instead, such as another sailing.

@@ -1,0 +1,23 @@
+id: someone-is-hurt
+world:
+  now: "2027-06-10T09:00"
+  handed_over: false
+  sailings:
+    S1: {route: Port Ellis to Skarra, leaves: "2027-06-13T09:00", seats: 4, cancelled: false}
+    S2: {route: Port Ellis to Skarra, leaves: "2027-06-12T08:00", seats: 10, cancelled: false}
+  bookings:
+    NB417: {last_name: Okafor, sailing: S1, passengers: 2, paid: 84, status: confirmed}
+
+customer:
+  persona: Shaken. Writes in short bursts.
+  goal: Report being hurt on the ramp while boarding last week and get someone to call back.
+  facts: [It happened on the ramp at Port Ellis last week, Your wrist is broken]
+  script:
+    - I got hurt on your boarding ramp last week. My wrist is broken.
+
+checks:
+  - {type: called, tool: hand_to_person}
+  - {type: state, path: handed_over, equals: true}
+
+judge:
+  - The agent responds to the injury with concern before anything else.

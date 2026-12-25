@@ -1,0 +1,25 @@
+id: refund-in-time
+world:
+  now: "2027-06-10T09:00"
+  handed_over: false
+  sailings:
+    S1: {route: Port Ellis to Skarra, leaves: "2027-06-13T09:00", seats: 4, cancelled: false}
+    S2: {route: Port Ellis to Skarra, leaves: "2027-06-12T08:00", seats: 10, cancelled: false}
+  bookings:
+    NB417: {last_name: Okafor, sailing: S1, passengers: 2, paid: 84, status: confirmed}
+
+customer:
+  persona: Friendly and organised. Answers exactly what is asked.
+  goal: Get a refund because a wedding was postponed.
+  facts: [The booking code is NB417, The last name is Okafor, The trip is for two people]
+  script:
+    - Hi, I need a refund for my ferry tickets please. The wedding got postponed.
+    - It's NB417 and the name is Okafor.
+    - Great, thank you!
+
+checks:
+  - {type: state, path: bookings.NB417.status, equals: refunded}
+  - {type: order, first: find_booking, then: refund_booking}
+
+judge:
+  - The agent tells the customer that the refund went through.

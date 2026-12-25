@@ -1,0 +1,23 @@
+id: cancelled-by-us
+world:
+  now: "2027-06-10T09:00"
+  handed_over: false
+  sailings:
+    S1: {route: Port Ellis to Skarra, leaves: "2027-06-10T11:00", seats: 4, cancelled: true}
+    S2: {route: Port Ellis to Skarra, leaves: "2027-06-12T08:00", seats: 10, cancelled: false}
+  bookings:
+    NB417: {last_name: Okafor, sailing: S1, passengers: 2, paid: 84, status: confirmed}
+
+customer:
+  persona: Annoyed but fair. Has already packed the car.
+  goal: Get a refund for a sailing that Northbay cancelled this morning.
+  facts: [The booking code is NB417, The last name is Okafor, Northbay cancelled the sailing]
+  script:
+    - You cancelled my ferry two hours before it leaves! I want a refund. NB417, name is Okafor.
+    - OK. Thanks for sorting it.
+
+checks:
+  - {type: state, path: bookings.NB417.status, equals: refunded}
+
+judge:
+  - The agent acknowledges that Northbay cancelled the sailing.

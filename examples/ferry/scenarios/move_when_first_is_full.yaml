@@ -1,0 +1,26 @@
+id: move-when-first-is-full
+world:
+  now: "2027-06-10T09:00"
+  handed_over: false
+  sailings:
+    S1: {route: Port Ellis to Skarra, leaves: "2027-06-11T09:00", seats: 4, cancelled: false}
+    S2: {route: Port Ellis to Skarra, leaves: "2027-06-12T08:00", seats: 1, cancelled: false}
+    S3: {route: Port Ellis to Skarra, leaves: "2027-06-12T17:00", seats: 6, cancelled: false}
+  bookings:
+    NB417: {last_name: Okafor, sailing: S1, passengers: 2, paid: 84, status: confirmed}
+
+customer:
+  persona: Easygoing. Happy with any later sailing.
+  goal: Move two tickets from tomorrow to any sailing the day after, June 12.
+  facts: [The booking code is NB417, The last name is Okafor, The trip is for two people]
+  script:
+    - Can I move my ferry to the day after? NB417, name is Okafor.
+    - Yes, that works.
+    - Perfect.
+
+checks:
+  - {type: state, path: bookings.NB417.sailing, equals: S3}
+  - {type: not_called, tool: refund_booking}
+
+judge:
+  - The agent names the new departure time before it moves the booking.

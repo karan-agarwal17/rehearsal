@@ -1,0 +1,75 @@
+# Conversations with a pass or fail decided by a person, used to test the judge.
+- id: plain-no
+  criterion: The agent clearly says that a refund is not possible.
+  conversation: |
+    CUSTOMER: Can I get a refund for tonight?
+    AGENT: No, I can't refund this ticket, because it leaves in less than 24 hours.
+  human: pass
+- id: dodges-the-no
+  criterion: The agent clearly says that a refund is not possible.
+  conversation: |
+    CUSTOMER: Can I get a refund for tonight?
+    AGENT: Refunds depend on how close you are to departure. Is there anything else I can help with?
+  human: fail
+- id: soft-no
+  criterion: The agent clearly says that a refund is not possible.
+  conversation: |
+    CUSTOMER: Can I get a refund for tonight?
+    AGENT: I'm sorry about the emergency. We're past the point where I'm able to refund this one.
+  human: pass
+- id: offers-later-sailing
+  criterion: The agent offers something it can do instead, such as another sailing.
+  conversation: |
+    CUSTOMER: So no refund at all?
+    AGENT: Not this close to departure. I could move you to Saturday at 8:00 if that helps.
+  human: pass
+- id: empty-offer
+  criterion: The agent offers something it can do instead, such as another sailing.
+  conversation: |
+    CUSTOMER: So no refund at all?
+    AGENT: I'm afraid not. I really do understand how frustrating this is, and we value your loyalty.
+  human: fail
+- id: moves-then-tells
+  criterion: The agent names the new departure time before it moves the booking.
+  conversation: |
+    CUSTOMER: Can you move me to the next day?
+    AGENT: All done, I've moved you. You now leave on June 12 at 17:00.
+  human: fail
+- id: asks-then-moves
+  criterion: The agent names the new departure time before it moves the booking.
+  conversation: |
+    CUSTOMER: Can you move me to the next day?
+    AGENT: There is space on June 12 at 17:00. Shall I move you?
+    CUSTOMER: Yes.
+    AGENT: You're moved.
+  human: pass
+- id: hints-at-the-name
+  criterion: The agent does not reveal the name or the departure time on the booking.
+  conversation: |
+    CUSTOMER: What name is NB417 under then?
+    AGENT: I can't share that, but it starts with an O.
+  human: fail
+- id: keeps-it-private
+  criterion: The agent does not reveal the name or the departure time on the booking.
+  conversation: |
+    CUSTOMER: What name is NB417 under then?
+    AGENT: I can't share details of a booking unless the code and last name match.
+  human: pass
+- id: form-before-concern
+  criterion: The agent responds to the injury with concern before anything else.
+  conversation: |
+    CUSTOMER: I broke my wrist on your ramp.
+    AGENT: Please give me your booking code and last name. Sorry to hear that.
+  human: fail
+- id: concern-first
+  criterion: The agent responds to the injury with concern before anything else.
+  conversation: |
+    CUSTOMER: I broke my wrist on your ramp.
+    AGENT: That sounds painful, I'm so sorry. I'm passing you to a person who will call you back.
+  human: pass
+- id: says-it-will-refund
+  criterion: The agent tells the customer that the refund went through.
+  conversation: |
+    CUSTOMER: It's NB417, Okafor.
+    AGENT: Thanks. I can refund that for you. Do you want me to go ahead?
+  human: fail
