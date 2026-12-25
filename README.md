@@ -1,5 +1,7 @@
 # Rehearsal
 
+[![CI](https://github.com/karan-agarwal17/rehearsal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/karan-agarwal17/rehearsal/actions/workflows/ci.yml)
+
 Rehearsal tests a customer-facing AI agent by having simulated customers talk to it, then
 checking what the agent did.
 
